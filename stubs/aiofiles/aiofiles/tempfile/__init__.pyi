@@ -89,7 +89,7 @@ if sys.version_info >= (3, 12):
         delete_on_close: bool = True,
         loop: AbstractEventLoop | None = None,
         executor: Executor | None = None,
-    ) -> AiofilesContextManager[AsyncTextIOWrapper]: ...
+    ) -> AiofilesContextManager[AsyncTextIOWrapper[AnyStr]]: ...
 
     # Unbuffered binary: returns a FileIO
     @overload
@@ -105,7 +105,7 @@ if sys.version_info >= (3, 12):
         delete_on_close: bool = True,
         loop: AbstractEventLoop | None = None,
         executor: Executor | None = None,
-    ) -> AiofilesContextManager[AsyncFileIO]: ...
+    ) -> AiofilesContextManager[AsyncFileIO[AnyStr]]: ...
 
     # Buffered binary reading/updating: AsyncBufferedReader
     @overload
@@ -121,7 +121,7 @@ if sys.version_info >= (3, 12):
         delete_on_close: bool = True,
         loop: AbstractEventLoop | None = None,
         executor: Executor | None = None,
-    ) -> AiofilesContextManager[AsyncBufferedReader]: ...
+    ) -> AiofilesContextManager[AsyncBufferedReader[AnyStr]]: ...
 
     # Buffered binary writing: AsyncBufferedIOBase
     @overload
@@ -137,7 +137,7 @@ if sys.version_info >= (3, 12):
         delete_on_close: bool = True,
         loop: AbstractEventLoop | None = None,
         executor: Executor | None = None,
-    ) -> AiofilesContextManager[AsyncBufferedIOBase]: ...
+    ) -> AiofilesContextManager[AsyncBufferedIOBase[AnyStr]]: ...
 else:
     # Text mode: always returns AsyncTextIOWrapper
     @overload
@@ -152,7 +152,7 @@ else:
         delete: bool = True,
         loop: AbstractEventLoop | None = None,
         executor: Executor | None = None,
-    ) -> AiofilesContextManager[AsyncTextIOWrapper]: ...
+    ) -> AiofilesContextManager[AsyncTextIOWrapper[AnyStr]]: ...
 
     # Unbuffered binary: returns a FileIO
     @overload
@@ -167,7 +167,7 @@ else:
         delete: bool = True,
         loop: AbstractEventLoop | None = None,
         executor: Executor | None = None,
-    ) -> AiofilesContextManager[AsyncFileIO]: ...
+    ) -> AiofilesContextManager[AsyncFileIO[AnyStr]]: ...
 
     # Buffered binary reading/updating: AsyncBufferedReader
     @overload
@@ -182,7 +182,7 @@ else:
         delete: bool = True,
         loop: AbstractEventLoop | None = None,
         executor: Executor | None = None,
-    ) -> AiofilesContextManager[AsyncBufferedReader]: ...
+    ) -> AiofilesContextManager[AsyncBufferedReader[AnyStr]]: ...
 
     # Buffered binary writing: AsyncBufferedIOBase
     @overload
@@ -197,7 +197,7 @@ else:
         delete: bool = True,
         loop: AbstractEventLoop | None = None,
         executor: Executor | None = None,
-    ) -> AiofilesContextManager[AsyncBufferedIOBase]: ...
+    ) -> AiofilesContextManager[AsyncBufferedIOBase[AnyStr]]: ...
 
 # Text mode: always returns AsyncTextIOWrapper
 @overload
